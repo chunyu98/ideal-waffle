@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026年信息科技多选选择题练习系统</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        /* 免责声明页面样式 */
+        #disclaimer-page {
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            margin: 50px auto;
+            max-width: 800px;
+            text-align: center;
+        }
+        
+        #disclaimer-page h1 {
+            color: #1a73e8;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+        
+        .disclaimer-box {
+            background-color: #f8f9fa;
+            border-left: 5px solid #f44336;
+            padding: 20px;
+            margin: 30px 0;
+            text-align: left;
+        }
+        
+        .disclaimer-box p {
+            margin-bottom: 10px;
+        }
+        
+        .btn {
+            background-color: #1a73e8;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background-color: #0d62d9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-secondary {
+            background-color: #6c757d;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+        
+        /* 登录页面样式 */
+        #login-page {
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            margin: 50px auto;
+            max-width: 500px;
+        }
+        
+        #login-page h2 {
+            color: #1a73e8;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+        
+        .form-control:focus {
+            border-color: #1a73e8;
+            outline: none;
+        }
+        
+        .login-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        /* 主界面样式 */
+        #main-page {
+            display: flex;
+            flex-direction: column;
+            min-height: 90vh;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #1a73e8;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px 8px 0 0;
+        }
+        
+        .header h2 {
+            font-size: 22px;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logout-btn {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .content-area {
+            display: flex;
+            flex: 1;
+            background-color: white;
+            border-radius: 0 0 8px 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+        
+        .sidebar {
+            width: 220px;
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-right: 1px solid #eee;
+        }
+        
+        .sidebar-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #1a73e8;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .menu-btn {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+            transition: all 0.2s;
+        }
+        
+        .menu-btn:hover {
+            background-color: #e8f0fe;
+            border-color: #1a73e8;
+            color: #1a73e8;
+        }
+        
+        .menu-btn.active {
+            background-color: #1a73e8;
+            color: white;
+            border-color: #1a73e8;
+        }
+        
+        .main-content {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .exercise-title {
+            font-size: 22px;
+            color: #1a73e8;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        /* 题目区域样式 */
+        .question-container {
+            display: flex;
+            height: 100%;
+        }
+        
+        .question-numbers {
+            width: 200px;
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-right: 1px solid #eee;
+            overflow-y: auto;
+        }
+        
+        .q-number {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #e9ecef;
+            margin: 0 auto 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        
+        .q-number:hover {
+            background-color: #dee2e6;
+        }
+        
+        .q-number.answered {
+            background-color: #1a73e8;
+            color: white;
+        }
+        
+        .q-number.correct {
+            background-color: #28a745;
+            color: white;
+        }
+        
+        .q-number.incorrect {
+            background-color: #dc3545;
+            color: white;
+        }
+        
+        .question-display {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .question-item {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .question-item:last-child {
+            border-bottom: none;
+        }
+        
+        .question-text {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .option {
+            display: flex;
+            align-items: flex-start;
+            padding: 12px 15px;
+            background-color: #f8f9fa;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .option:hover {
+            background-color: #e9ecef;
+        }
+        
+        .option.selected {
+            background-color: #e8f0fe;
+            border-left: 4px solid #1a73e8;
+        }
+        
+        .option-text {
+            margin-left: 10px;
+        }
+        
+        .actions {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        .message {
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .message.info {
+            background-color: #d1ecf1;
+            color: #0c5460;
+        }
+        
+        .message.warning {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .message.success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .correct-answers {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 20px;
+            border-left: 4px solid #28a745;
+        }
+        
+        .correct-answers h4 {
+            margin-bottom: 10px;
+            color: #28a745;
+        }
+        
+        .answer-list {
+            list-style-type: none;
+        }
+        
+        .answer-item {
+            padding: 5px 0;
+        }
+        
+        .no-questions {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 400px;
+            color: #6c757d;
+        }
+        
+        .no-questions i {
+            font-size: 48px;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+        
+        @media (max-width: 768px) {
+            .content-area {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid #eee;
+            }
+            
+            .question-container {
+                flex-direction: column;
+            }
+            
+            .question-numbers {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid #eee;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            
+            .q-number {
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 免责声明页面 -->
+        <div id="disclaimer-page">
+            <h1>2026年信息科技多选选择题练习系统</h1>
+            <div class="disclaimer-box">
+                <p><strong>免责声明：</strong></p>
+                <p>1. 此系统仅为课下练习系统，所有题目来源于题库文档；</p>
+                <p>2. 系统答案仅作参考，请以下发纸质稿答案结果为准；</p>
+                <p>3. 系统不存储用户个人信息，退出浏览器后所有记录将清除；</p>
+                <p>4. 本系统旨在辅助学习，不保证答案的绝对准确性。</p>
+            </div>
+            <button id="agree-btn" class="btn">我已阅读并同意免责声明</button>
+        </div>
+        
+        <!-- 登录页面 -->
+        <div id="login-page" class="hidden">
+            <h2>用户登录</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="username">账号</label>
+                    <input type="text" id="username" class="form-control" placeholder="请输入账号" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">密码</label>
+                    <input type="password" id="password" class="form-control" placeholder="请输入密码" required>
+                </div>
+                <div class="login-actions">
+                    <button type="button" id="back-btn" class="btn btn-secondary">返回</button>
+                    <button type="submit" class="btn">登录</button>
+                </div>
+            </form>
+        </div>
+        
+        <!-- 主界面 -->
+        <div id="main-page" class="hidden">
+            <div class="header">
+                <h2>2026年信息科技多选选择题练习系统</h2>
+                <div class="user-info">
+                    <span id="current-user">未登录</span>
+                    <button id="logout-btn" class="logout-btn">退出登录</button>
+                </div>
+            </div>
+            
+            <div class="content-area">
+                <div class="sidebar">
+                    <div class="sidebar-title">练习菜单</div>
+                    <button class="menu-btn" data-exercise="1">多项选择题 1</button>
+                    <button class="menu-btn" data-exercise="2">多项选择题 2</button>
+                    <button class="menu-btn" data-exercise="3">多项选择题 3</button>
+                    <button class="menu-btn" data-exercise="4">多项选择题 4</button>
+                    <button class="menu-btn" data-exercise="5">多项选择题 5</button>
+                    <button class="menu-btn" data-exercise="6">多项选择题 6</button>
+                    <button class="menu-btn" data-exercise="wrong">错题练习</button>
+                </div>
+                
+                <div class="main-content">
+                    <div id="exercise-title" class="exercise-title">请选择左侧的练习模块</div>
+                    
+                    <!-- 默认内容 -->
+                    <div id="default-content">
+                        <div class="no-questions">
+                            <i>📚</i>
+                            <h3>欢迎使用信息科技多选选择题练习系统</h3>
+                            <p>请从左侧菜单选择您要练习的题目类型</p>
+                            <p>系统功能说明：</p>
+                            <ul style="text-align: left; margin-top: 10px;">
+                                <li>每套题目共10道多选题，题目和选项顺序随机</li>
+                                <li>做题后点击"评分"按钮可查看成绩</li>
+                                <li>错题会自动记录到个人错题本中</li>
+                                <li>退出浏览器后所有记录将清除</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- 题目练习界面 -->
+                    <div id="exercise-content" class="hidden">
+                        <div class="question-container">
+                            <div class="question-numbers" id="question-numbers">
+                                <!-- 题号将通过JavaScript动态生成 -->
+                            </div>
+                            
+                            <div class="question-display" id="question-display">
+                                <!-- 题目内容将通过JavaScript动态生成 -->
+                            </div>
+                        </div>
+                        
+                        <div class="actions">
+                            <button id="submit-btn" class="btn">评分</button>
+                        </div>
+                    </div>
+                    
+                    <!-- 错题为空提示 -->
+                    <div id="no-wrong-questions" class="hidden">
+                        <div class="no-questions">
+                            <i>✅</i>
+                            <h3>暂无错题记录</h3>
+                            <p>您当前还没有做错的题目，请先完成练习题</p>
+                            <button id="go-to-exercise" class="btn" style="margin-top: 20px;">去做练习题</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 题库数据 - 直接从文档内容中提取
+        const questionBanks = {
+            "1": [
+                {
+                    id: 1,
+                    text: "小明想知道“中考体育评分标准”，为确保信息准确，应选择（ ）",
+                    options: ["当地教育局官方网站", "学校教务处发布的通知", "权威教育平台", "个人自媒体"],
+                    correct: [0, 1, 2],
+                    explanation: "为确保信息准确性，应选择权威官方渠道获取信息"
+                },
+                {
+                    id: 2,
+                    text: "小明通过邮箱给笔友发送一封带附件（照片+文档）的邮件，邮件成功送达并被正常读取。这一过程中，属于网络数据传输必要环节的有（ ）",
+                    options: ["照片和文档被编码为二进制数据", "编码后的数据通过网络传输", "笔友设备将接收的编码数据重组", "邮件发送后原始文件被删除"],
+                    correct: [0, 1, 2],
+                    explanation: "网络数据传输包括编码、传输和解码重组，删除原始文件不是必要环节"
+                },
+                {
+                    id: 3,
+                    text: "在计算机网络中，ping命令是一个常用的网络诊断工具。下列关于其功能的描述中，正确的是（ ）",
+                    options: ["能测试两个网络设备之间是否连通", "能测量数据包往返时间，判断网络传输质量", "可以替代防火墙保障局域网安全", "直接修改目标主机的IP地址"],
+                    correct: [0, 1],
+                    explanation: "ping命令用于测试网络连通性和测量延迟，不能替代防火墙或修改IP地址"
+                },
+                {
+                    id: 4,
+                    text: "互联网与学习的融合，也被称为“互联网+教育”，是互联网科技与教育领域相结合的一种新的教育形式。下列属于“互联网+教育”的应用实例是（ ）",
+                    options: ["教育大数据应用", "双师课堂", "网上阅卷", "直播课堂"],
+                    correct: [0, 1, 2, 3],
+                    explanation: "所有选项都是互联网+教育的典型应用"
+                },
+                {
+                    id: 5,
+                    text: "小明使用公共Wi-Fi完成线上作业时，顺便登录了自己的学习平台账号和网购账号。之后发现学习平台的个人资料被篡改，网购账号出现不明消费记录。导致这些问题的原因可能是（ ）",
+                    options: ["公共Wi-Fi可能存在数据监听", "账号密码设置过于简单", "未开启账号登录保护", "作业文件携带病毒"],
+                    correct: [0, 1, 2],
+                    explanation: "公共Wi-Fi安全问题、弱密码和缺少登录保护可能导致账号被盗"
+                },
+                {
+                    id: 6,
+                    text: "万物互联给我们日常生活带来诸多便利，下列场景符合物联网应用的有（ ）",
+                    options: ["智能门锁通过指纹或手机APP解锁，无需携带实体钥匙", "智能体重秤测量数据后，自动同步至手机生成健康报告", "出差时通过手机APP远程查看家中智能摄像头画面，了解居家安全情况", "远程控制智能窗帘开启，让房间提前通风采光"],
+                    correct: [0, 1, 2, 3],
+                    explanation: "所有选项都是物联网在智能家居中的典型应用"
+                },
+                {
+                    id: 7,
+                    text: "某共享单车企业通过车载定位器，实时追踪车辆位置，用户通过手机APP查看附近可用车辆，完成扫码开锁并使用，单车自动记录骑行数据，并同步至云端。该过程中，物联网发挥作用的层级有（ ）",
+                    options: ["感知层(定位器采集位置数据)", "网络层(手机与车辆、云端的通信)", "应用层(APP显示车辆信息、记录骑行数据)", "传输层(数据加密与解密)"],
+                    correct: [0, 1, 2],
+                    explanation: "物联网三层架构包括感知层、网络层和应用层，传输层不是物联网的独立层级"
+                },
+                {
+                    id: 8,
+                    text: "某小区安装了智能门禁系统：业主刷门禁卡可开门，手机APP能远程查看门禁状态，传感器还会检测门禁是否关好并反馈给物业。对该系统的描述正确的有（ ）",
+                    options: ["门禁卡通过唯一编码实现身份识别，符合物联网'物'的联网条件", "手机远程查看状态，体现了物联网'远程监测'", "传感器检测门禁开关状态，属于数据处理环节", "该系统的核心基础是互联网"],
+                    correct: [0, 1, 3],
+                    explanation: "传感器检测属于数据采集，不是数据处理环节"
+                },
+                {
+                    id: 9,
+                    text: "以下哪些属于物联网在“智慧城市”中的典型创新应用（ ）",
+                    options: ["智能路灯:根据人车流量和光线强度自动调节亮度", "智能井盖:监测井盖位移、溢水状态，及时报警", "车载娱乐系统:为乘客提供在线音乐和视频", "市政设施监控:对垃圾桶满溢、消防栓水压进行远程监测"],
+                    correct: [0, 1, 3],
+                    explanation: "车载娱乐系统不属于物联网智慧城市创新应用"
+                },
+                {
+                    id: 10,
+                    text: "某小区使用人脸识别门禁系统，业主刷脸即可开门。近期出现有人使用打印的人脸照片欺骗系统开门的情况。为提升该系统安全性，下列措施有效的是（ ）",
+                    options: ["增加活体检测功能，要求用户完成眨眼、张嘴等面部动作", "使用深度摄像头采集人脸三维特征，区分照片与真人", "定期更新系统算法，修复可能存在的安全漏洞", "忽略照片欺骗问题，依赖原有人脸识别功能"],
+                    correct: [0, 1, 2],
+                    explanation: "忽略安全问题是错误的做法，其他选项都是提升人脸识别安全性的有效方法"
+                }
+            ],
+            "2": [
+                {
+                    id: 1,
+                    text: "某校组织线上义卖活动，同学们通过网络平台发布商品详情、直播介绍商品特点，买家可在线咨询，下单完成交易，这体现互联网对社会的创新价值有（ ）",
+                    options: ["拓展交易场景", "提升沟通效率", "打破时空限制", "限制参与范围"],
+                    correct: [0, 1, 2],
+                    explanation: "互联网线上交易拓展了传统交易场景、提升了沟通效率并打破了时空限制"
+                },
+                {
+                    id: 2,
+                    text: "以下属于顶级域名的是（ ）",
+                    options: [".cn", ".com", ".edu", ".gov.cn"],
+                    correct: [0, 1, 2],
+                    explanation: ".gov.cn是二级域名，其他都是顶级域名"
+                },
+                {
+                    id: 3,
+                    text: "互联网提供了多种服务，每种服务都对应着特定的应用层协议。下列'应用-协议'的对应关系中，正确的是（ ）",
+                    options: ["网页浏览-HTTP协议", "文件传输-FTP协议", "电子邮件-Telnet协议", "网页浏览-HTTPS协议"],
+                    correct: [0, 1, 3],
+                    explanation: "电子邮件通常使用SMTP/POP3/IMAP协议，Telnet是远程登录协议"
+                },
+                {
+                    id: 4,
+                    text: "小明新装修了房间，在外地的奶奶想看看效果。为了满足奶奶的心愿，小明打算和奶奶视频通话。下列交流方式中，能帮小明实现视频通话功能的有（ ）",
+                    options: ["微信", "QQ", "钉钉", "手机短信"],
+                    correct: [0, 1, 2],
+                    explanation: "手机短信不支持视频通话功能"
+                },
+                {
+                    id: 5,
+                    text: "小明在上网时遇到以下情况：①收到陌生邮件附带可疑链接；②浏览器弹出'中奖'虚假广告；③个人社交账号登录异常。应对这些网络安全风险的正确措施有（ ）",
+                    options: ["直接删除邮件，绝不点击", "关闭弹窗，不看信息、不点链接", "修改密码，启用双重认证", "关闭安全软件，避免弹窗干扰"],
+                    correct: [0, 1, 2],
+                    explanation: "关闭安全软件会增加安全风险，其他都是正确处理网络安全问题的方法"
+                },
+                {
+                    id: 6,
+                    text: "物联网'应用层'是面向用户的服务场景，以下属于应用层案例的是（ ）",
+                    options: ["手机App连接智能加湿器，远程调节室内湿度", "智能手环的心率传感器采集心跳数据", "用智能家居APP查看智能电热水器的温度", "路由器将智能设备连接到网络"],
+                    correct: [0, 2],
+                    explanation: "心率传感器属于感知层，路由器属于网络层"
+                },
+                {
+                    id: 7,
+                    text: "智慧物流中，快递包裹通过RFID标签存储收件人信息，快递员使用扫码设备读取标签数据并上传至物流平台，用户可实时查询包裹运输状态。该场景中数据流程环节与对应操作正确的是（ ）",
+                    options: ["人工智能决策(自动规划最优运输路线)", "数据采集(RFID标签与扫码设备的信息交互)", "数据传输(扫码设备与物流平台的通信)", "数据应用(用户手机APP查询包裹运输信息)"],
+                    correct: [1, 2, 3],
+                    explanation: "人工智能决策在该场景中没有直接体现"
+                },
+                {
+                    id: 8,
+                    text: "物联网技术的普及给生活带来了诸多影响，下列属于积极影响的有（ ）",
+                    options: ["智慧农业中通过传感器精准灌溉，节约水资源", "智能安防系统实现24小时自动监测，提升安全性", "物联网设备收集大量用户数据，可能导致隐私泄露", "智能家居联动控制，提高生活便捷性"],
+                    correct: [0, 1, 3],
+                    explanation: "隐私泄露属于物联网技术的负面影响"
+                },
+                {
+                    id: 9,
+                    text: "小明家安装了智能厨房安防系统，下列场景体现其功能的有（ ）",
+                    options: ["燃气传感器检测到泄漏后自动关闭阀门", "烟雾报警器触发后手机收到报警通知", "手动关闭燃气灶后系统自动记录", "温感传感器监测到异常高温时启动排风"],
+                    correct: [0, 1, 3],
+                    explanation: "手动关闭燃气灶后系统自动记录不属于安防系统的主要功能"
+                },
+                {
+                    id: 10,
+                    text: "小明新购入一款智能摄像头，计划安装在客厅用于远程查看家中情况，下列哪些做法能有效防范设备安全隐患、保护个人隐私（ ）",
+                    options: ["为图价格便宜，从某二手平台非官方店铺购买同款翻新智能摄像头", "在家中未安装宽带时，临时连接小区公共Wi-Fi完成摄像头绑定与使用", "绑定设备前，仔细阅读平台隐私政策，发现'可无限制收集设备周边音频'条款后，拒绝授权...", "收到摄像头后，第一时间登录管理后台，将默认密码修改为强密码"],
+                    correct: [2, 3],
+                    explanation: "从非官方渠道购买和连接公共Wi-Fi都可能带来安全隐患"
+                }
+            ],
+            "3": [
+                {
+                    id: 1,
+                    text: "社区组织'线上邻里节'活动，以下互联网应用中，能支持活动顺利开展的有（ ）",
+                    options: ["微信公众号(发布活动通知)", "问卷星(活动报名)", "抖音直播(节目展示)", "现场大转盘抽奖"],
+                    correct: [0, 1, 2],
+                    explanation: "现场大转盘抽奖不是互联网应用"
+                },
+                {
+                    id: 2,
+                    text: "小明想为班级'读书分享会'制作一个简单网页，包含书籍推荐、读后感和配图。下列可以编辑网页的软件有",
+                    options: ["压缩软件(如winrar)", "记事本(编写简单HTML代码)", "专业网页编辑软件(如Dreamveaver)", "WPS文字(制作word文档，另存为html格式)"],
+                    correct: [1, 2, 3],
+                    explanation: "压缩软件不能编辑网页，其他都可以"
+                },
+                {
+                    id: 3,
+                    text: "绘制16台终端的网络拓扑图：标注'无线路由器''交换机''台式电脑''手机'等设备，用线条表示双绞线（连接路由器与交换机、交换机与台式电脑）、无线信号（连接路由器与手机）。该拓扑图体现的内容有（ ）",
+                    options: ["清晰呈现网络设备的类型与位置关系", "展示设备外观，不体现连接关系与网络结构", "用可视化方式，标注设备间的连接方式(有线/无线)", "反映局域网的层级结构(路由器一交换机一终端)"],
+                    correct: [0, 2, 3],
+                    explanation: "网络拓扑图会体现连接关系和网络结构"
+                },
+                {
+                    id: 4,
+                    text: "周末，小明用打车软件出行、外卖平台点餐、直播间购书，还靠导航规划下周的露营路线并预订装备。关于这些互联网应用，说法正确的有（ ）",
+                    options: ["打车导航优化出行，体现互联网即时性", "外卖满足饮食需求，反映资源整合特点", "直播间购物方便快捷，凸显高效性优势", "外卖、直播购物依赖线下实体，与互联网无关"],
+                    correct: [0, 1, 2],
+                    explanation: "外卖和直播购物虽然依赖线下实体，但都离不开互联网的支持"
+                },
+                {
+                    id: 5,
+                    text: "网上流传'某品牌牛奶含有有害物质'的信息，小组通过以下方法鉴别其为谣言：①查看发布者是否为权威媒体；②对比多个平台，发现无官方机构证实；③信息表述夸张，无具体检测数据。该谣言鉴别过程包括（ ）",
+                    options: ["通过信息来源权威性判断可信度", "交叉验证多个信息源，排除孤立信息", "分析信息内容是否符合逻辑与事实", "通过信息传播热度判断真实性"],
+                    correct: [0, 1, 2],
+                    explanation: "信息传播热度不能作为判断真实性的依据"
+                },
+                {
+                    id: 6,
+                    text: "万物互联场景的实现离不开可联网、能交互的智能设备，下列设备中可做为物联网智能设备的是（ ）",
+                    options: ["通过手动拧发条、调指针，无联网功能的普通机械闹钟", "智能电表自动采集用电量，通过互联网同步至供电公司系统", "智能手环自动采集运动步数、消耗热量，通过互联网同步至手机APP供用户查看", "需手动按键操作洗衣模式，无法与其他设备互联的非智能洗衣机"],
+                    correct: [1, 2],
+                    explanation: "普通机械闹钟和非智能洗衣机不具备联网和智能交互功能"
+                },
+                {
+                    id: 7,
+                    text: "某农场利用物联网技术监测大棚环境：温度传感器实时采集温度数据，通过网络传输到云端，农民通过手机查看数据，当温度过高时可远程控制通风设备开启。下列分析正确的有（ ）",
+                    options: ["温度传感器采集数据，是物联网感知层设备", "该系统不需要遵循通信协议即可实现数据传输", "远程控制通风设备，体现了物联网的'控制'功能", "手机查看数据属于远程访问，依托移动互联网技术"],
+                    correct: [0, 2, 3],
+                    explanation: "物联网系统需要遵循通信协议才能实现数据传输"
+                },
+                {
+                    id: 8,
+                    text: "学生设计'宿舍智能温控系统'，算法流程图如下（文字描述：开始→温度传感器采集室温→若室温＞26℃，则开启空调制冷；若室温＜18℃，则开启空调制热；否则保持空调关闭→每5分钟重复检测）。该算法包含的主要逻辑有（ ）",
+                    options: ["循环结构(每5分钟重复检测)", "分支结构(根据室温范围执行不同动作)", "数据输入(温度传感器采集的室温数据)", "结果输出(空调的制冷、制热或关闭指令)"],
+                    correct: [0, 1, 2, 3],
+                    explanation: "该算法包含了循环结构、分支结构、数据输入和结果输出"
+                },
+                {
+                    id: 9,
+                    text: "小明家安装了智能家居系统，下列场景中体现物联网应用的有（ ）",
+                    options: ["智能空调根据室内温度自动启停", "人体传感器在无人时自动关闭所有灯光", "手机接收门锁异常开锁警报", "手动按压洗衣机电源按钮开机"],
+                    correct: [0, 1, 2],
+                    explanation: "手动按压洗衣机电源按钮不属于物联网应用"
+                },
+                {
+                    id: 10,
+                    text: "某城市的智能信号灯系统采用物联网技术管理，信号灯通过无线网络上报路口状态，根据车流量控制等待时长。若该系统核心芯片和通信协议依赖进口，可能存在的安全风险有（ ）",
+                    options: ["芯片存在后门漏洞，会泄露路灯运行数据", "通信协议存在设计缺陷，易被黑客攻击", "国际供应链中断，导致芯片无法及时供应", "进口设备价格过高，增加系统建设成本"],
+                    correct: [0, 1, 2],
+                    explanation: "价格过高属于经济问题，不是安全风险"
+                }
+            ],
+            "4": [
+                {
+                    id: 1,
+                    text: "非遗传承人通过短视频平台展示传统手工艺制作过程，吸引大量网友关注，这说明互联网对促进传统文化发展的价值是（ ）",
+                    options: ["扩大传播范围", "增强传承活力", "减少受众群体", "增加制作成本"],
+                    correct: [0, 1],
+                    explanation: "互联网有助于扩大传播范围和增强传承活力，不会减少受众群体或增加制作成本"
+                },
+                {
+                    id: 2,
+                    text: "数字校园调查中，同学们发现以下网络终端设备：教室电子黑板、教师办公台式电脑、图书馆自助借阅机。这些设备的功能包括（ ）",
+                    options: ["直接供用户使用，接收用户操作指令", "通过网络接口(有线/无线)接入校园网络", "作为数据传输通道，不具备数据接收与呈现功能", "能呈现网络传输的数据包(如课件、图书数据)"],
+                    correct: [0, 1, 3],
+                    explanation: "这些设备不是仅仅作为数据传输通道，它们都能呈现数据"
+                },
+                {
+                    id: 3,
+                    text: "小明使用微信可以随时发送文字、语音和视频，还能添加好友、创建群聊、分享朋友圈，甚至可以在线支付。这些功能体现了即时通信应用的（ ）",
+                    options: ["实时交流", "丰富的社交功能", "多功能集成", "文字可排版后发布"],
+                    correct: [0, 1, 2],
+                    explanation: "文字排版功能不是即时通信应用的主要特点"
+                },
+                {
+                    id: 4,
+                    text: "小明在网上看解题视频，发现知识点有争议，想和视频发布者沟通。适合的交流工具及方式是（ ）",
+                    options: ["在视频评论区留言，说明争议点", "用视频平台私信发条理清晰的疑问", "微信加发布者账号后强行发起语音通话", "若有合作邮箱，发邮件详细阐述观点"],
+                    correct: [0, 1, 3],
+                    explanation: "强行发起语音通话是不礼貌且不合适的方式"
+                },
+                {
+                    id: 5,
+                    text: "遇到陌生人通过互联网主动联系并要求做事时，正确的处理方式是（ ）",
+                    options: ["先咨询家长或老师，再决定是否去做", "感觉被盯上时，做到不慌乱、不听信、不转账", "不提供身份证号、银行卡密码等敏感信息", "凭自己以往的经验做出判断，可以尝试操作"],
+                    correct: [0, 1, 2],
+                    explanation: "凭自己经验判断并尝试操作可能存在安全风险"
+                },
+                {
+                    id: 6,
+                    text: "以下生活场景中，既用到互联网也用到物联网的是（ ）",
+                    options: ["用手机APP查看公司智能考勤机的打卡记录", "用智能手表记录运动数据并同步到云端服务器", "传统固定电话拨打家人的手机", "使用微信记录日常待办事项"],
+                    correct: [0, 1],
+                    explanation: "传统固定电话和微信记录待办事项不涉及物联网"
+                },
+                {
+                    id: 7,
+                    text: "居民小区为了安全和便捷，安装了智能门禁系统：当有人按门铃时，按键传感器采集数据，通过MQTT服务器将消息传输到业主手机，业主可通过手机查看门口画面并远程开锁。下列说法正确的有（ ）",
+                    options: ["按键传感器采集门铃按压信号，属于感知层", "MQTT服务器负责消息传输，属于网络层", "业主手机是用户交互终端，属于应用层", "远程开锁体现了物联系统的控制功能"],
+                    correct: [0, 1, 2, 3],
+                    explanation: "所有描述都正确，完整展示了物联网的三层架构和功能"
+                },
+                {
+                    id: 8,
+                    text: "物联网通过感知层设备，全面感知物理世界的各种信息，下面属于感知层的设备是（ ）",
+                    options: ["传感器", "摄像头", "条码扫描设备", "网线"],
+                    correct: [0, 1, 2],
+                    explanation: "网线属于网络传输介质，不是感知层设备"
+                },
+                {
+                    id: 9,
+                    text: "某小区部署了智能照明系统，下列场景体现物联网应用的有（ ）",
+                    options: ["人体感应传感器检测到行人后自动开灯", "物业通过平台远程调节公共区域亮度", "根据光照强度自动切换路灯明暗", "居民手动开启楼道应急灯"],
+                    correct: [0, 1, 2],
+                    explanation: "手动开启应急灯不属于物联网自动控制功能"
+                },
+                {
+                    id: 10,
+                    text: "学校实验室新增了一批物联网环境监测设备（监测温湿度），以下哪些操作符合安全防护要求（ ）",
+                    options: ["禁用设备上不需要的远程登录服务，只保留必要的监测数据传输功能", "为所有设备设置统一的简单密码，方便老师和同学记忆使用", "定期查看设备的连接记录，发现陌生IP连接时及时断开并排查", "设备提示有安全补丁更新时，拖延不更，担心更新后影响监测功能"],
+                    correct: [0, 2],
+                    explanation: "设置简单密码和拖延安全更新都不符合安全防护要求"
+                }
+            ],
+            "5": [
+                {
+                    id: 1,
+                    text: "学校组织'校园阅读习惯调查'，通过线上问卷快速收集全校学生数据后，并完成统计分析。互联网对数据处理的积极影响有（ ）",
+                    options: ["线上采集数据，无需人工录入，降低成本与错误率", "在线表格工具可快速完成数据计算、筛选，提升效率", "云端存储支持师生异地同步查看、编辑数据，方便协作", "可视化工具可将统计结果转化为图表，更直观易懂"],
+                    correct: [0, 1, 2, 3],
+                    explanation: "所有选项都是互联网对数据处理的积极影响"
+                },
+                {
+                    id: 2,
+                    text: "班级制作'红色文化主题'网页，使用网页制作工具进行编辑时，下列属于'网页编辑'操作的是（ ）",
+                    options: ["配置服务器站点", "添加红色歌曲作为背景音乐", "调整文字的字体和颜色", "插入革命先烈的照片"],
+                    correct: [1, 2, 3],
+                    explanation: "配置服务器站点属于网站部署，不是网页编辑操作"
+                },
+                {
+                    id: 3,
+                    text: "小明使用在线学习平台时，发现有时登录需要等待较长时间，有时还会出现'无法连接'的错误提示。这可能是（ ）",
+                    options: ["硬件连接不稳定", "平台访问量大", "帐号密码不对", "显示器分辨率设置不当"],
+                    correct: [0, 1],
+                    explanation: "登录时间长和无法连接通常与网络连接或服务器负载有关"
+                },
+                {
+                    id: 4,
+                    text: "信息科技课上同学们以小组为单位，在线制定《信息科技机房使用规范》，其合作探究环节包括（ ）",
+                    options: ["选择在线交流工具", "利用在线平台讨论机房使用规范内容", "利用在线协作工具记录信息", "达成共识并定稿"],
+                    correct: [0, 1, 2, 3],
+                    explanation: "所有选项都是合作探究的环节"
+                },
+                {
+                    id: 5,
+                    text: "小明在一个游戏论坛里，有陌生人私信他，说可以免费送他稀有游戏道具，但要他先把自己的游戏账号和密码发过去。这时候小明可能遇到的网络安全问题是（ ）",
+                    options: ["个人信息泄露", "账号或密码被盗", "设备中病毒或者木马", "网络诈骗"],
+                    correct: [0, 1, 3],
+                    explanation: "这种情况主要是账号安全和诈骗问题，不一定导致设备中病毒"
+                },
+                {
+                    id: 6,
+                    text: "物联网会产生大数据，以下生活场景中由物联网产生的大数据有（ ）",
+                    options: ["某小区所有智能水表一个月的用水量记录", "在社交软件上发布的10条朋友圈内容", "某城市共享单一天内的所有骑行轨迹", "在笔记软件里记录的学习心得"],
+                    correct: [0, 2],
+                    explanation: "智能水表和共享单车产生的海量数据是典型物联网大数据"
+                },
+                {
+                    id: 7,
+                    text: "信息科技小组搭建'户外智能驱蚊系统'，包含温湿度传感器、超声波发生器、太阳能电池板和蓝牙模块等。下列关于硬件功能描述正确的有（ ）",
+                    options: ["温湿度传感器用于采集环境温湿度，判断是否满足蚊虫活跃条件", "超声波发生器接收到指令，产生驱蚊频率的超声波", "太阳能电池板属于物联网系统的执行器,负责提供电能", "蓝牙模块用于实现手机APP的远程控制指令传输"],
+                    correct: [0, 1],
+                    explanation: "太阳能电池板是供电设备不是执行器，蓝牙模块通常用于短距离通信"
+                },
+                {
+                    id: 8,
+                    text: "关于物联网、大数据与人工智能的关系，说法正确的有（ ）",
+                    options: ["三者相互独立，无直接关联", "物联网产生了大数据", "大数据促进了人工智能的发展", "人工智能拓展了物联网应用"],
+                    correct: [1, 2, 3],
+                    explanation: "三者密切相关，物联网产生大数据，大数据促进AI发展，AI拓展物联网应用"
+                },
+                {
+                    id: 9,
+                    text: "智慧医疗场景中，物联网技术可实现的功能有（ ）",
+                    options: ["智能手环监测患者心率", "远程传输医疗检测数据", "电子病历手动录入系统", "医疗设备定位追踪"],
+                    correct: [0, 1, 3],
+                    explanation: "电子病历手动录入不属于物联网自动监测功能"
+                },
+                {
+                    id: 10,
+                    text: "小明发现家中的智能摄像头出现自动转动、夜间无故亮起等异常情况，此时他应该采取的正确措施有（ ）",
+                    options: ["立即拔掉摄像头的电源或断开其网络连接，阻止数据继续泄露", "及时告知父母，一起检查设备是否被入侵，必要时修改关联账号密码", "觉得只是设备故障，忽略异常情况继续使用", "联系摄像头厂商的客服，说明情况并寻求专业的技术支持"],
+                    correct: [0, 1, 3],
+                    explanation: "忽略异常情况可能带来安全风险，其他都是正确的处理措施"
+                }
+            ],
+            "6": [
+                {
+                    id: 1,
+                    text: "随着网络技术发展，我们身边的网络终端设备（如电脑、手机、智能设备等）发生了许多变化，对变化趋势描述正确的有（ ）",
+                    options: ["外形更小巧便携", "功能更智能集成，如实现上网、办公、娱乐、智能家居控制等口", "连接方式更灵活，支持wi-Fi、蓝牙、5G等多种网络接入口", "操作更复杂繁琐，需要专业知识才能使用"],
+                    correct: [0, 1, 2],
+                    explanation: "现代设备操作通常更简单直观，不需要专业知识"
+                },
+                {
+                    id: 2,
+                    text: "小明浏览中国国家图书馆官网（ https://www.nlc.cn ），浏览器地址栏显示'小锁'图标；浏览人民网（ http://www.people.com.cn ），地址栏中无'小锁'图标。两种协议应用的区别和联系是（ ）",
+                    options: ["HTTPS协议使用加密技术，保障数据传输安全", "HTTP协议采用明文传送", "两种协议均用于浏览器与服务器之间的超文本传输口", "HTTP协议比HTTPS协议更适合传输账号、密码等敏感数据"],
+                    correct: [0, 1, 2],
+                    explanation: "HTTPS比HTTP更安全，更适合传输敏感数据"
+                },
+                {
+                    id: 3,
+                    text: "小明在学校机房里看到多台电脑通过网线连接到交换机，交换机再连接到学校的路由器。这个组网方式用到的网络设备有（ ）",
+                    options: ["网络终端设备", "网络传输介质", "网络连接设备", "UPS电源"],
+                    correct: [0, 1, 2],
+                    explanation: "UPS电源不是网络设备，其他都是网络组网的必要组成部分"
+                },
+                {
+                    id: 4,
+                    text: "小明是一名大学生，经常需要和同学协作完成作业，在不同设备间切换学习以及存储大量学习资料。下列属于基于云存储技术的互联网应用是（ ）",
+                    options: ["将课堂笔记上传到网盘，以便随时下载复习", "和小组成员通过在线文档共同编辑课程报告口", "用U盘拷贝老师下发的课件到自己电脑", "在手机和电脑上通过云空间同步学习资料"],
+                    correct: [0, 1, 3],
+                    explanation: "U盘拷贝不属于云存储技术"
+                },
+                {
+                    id: 5,
+                    text: "小明从不知名的网站下载了一款学习资料软件并安装，之后他的电脑变得很卡，还总弹出奇怪页面。导致这种情况的因素可能有（ ）",
+                    options: ["软件捆绑了恶意插件", "电脑感染了计算机病毒", "小明自己操作不当", "软件占用大量系统资源"],
+                    correct: [0, 1, 3],
+                    explanation: "操作不当不是直接导致电脑变卡和弹出奇怪页面的原因"
+                },
+                {
+                    id: 6,
+                    text: "大数据能促进人工智能的发展，以下生活中体现这一关系的是（ ）",
+                    options: ["音乐APP根据你长期的听歌记录，推荐相似风格的歌曲", "导航APP通过分析海量交通数据，规划更优出行路线", "手动记录的一周饮食清单", "智能音箱只能播放预设好的固定音频"],
+                    correct: [0, 1],
+                    explanation: "音乐推荐和导航规划都利用了大数据促进AI应用"
+                },
+                {
+                    id: 7,
+                    text: "智能家居物联系统中，手机通过蓝牙连接智能音箱播放音乐，通过Wi-Fi控制物联灯泡开关，通过APP查看物联摄像头实时画面。关于物联网通信技术说法正确的有（ ）",
+                    options: ["物联摄像头通过HTTP协议传输实时画面", "蓝牙和wi-Fi都属于无线传输方式", "蓝牙连接智能音箱，体现了通信近距离、低功耗特点", "多种通信方式的使用，体现了物联网传输协议的多样性"],
+                    correct: [1, 2, 3],
+                    explanation: "摄像头通常使用特定视频流协议，不一定使用HTTP"
+                },
+                {
+                    id: 8,
+                    text: "物联网一般由感知层、网络层、应用层组成，以下对各层功能描述正确的是（ ）",
+                    options: ["感知层--采集数据", "网络层--传输数据", "应用层--实现数据的处理与应用", "感知层--传输及处理数据"],
+                    correct: [0, 1, 2],
+                    explanation: "感知层主要负责采集数据，不负责传输和处理"
+                },
+                {
+                    id: 9,
+                    text: "某城市推行智慧交通建设，下列场景属于物联网创新应用的有（ ）",
+                    options: ["路口摄像头统计交通流量口", "手机APP查询停车场空余车位口", "智能信号灯根据车流量调整时长", "人工指挥交通拥堵路段"],
+                    correct: [0, 1, 2],
+                    explanation: "人工指挥不属于物联网创新应用"
+                },
+                {
+                    id: 10,
+                    text: "中学生在家中使用物联网设备时，保护物联网设备安全的措施包括（ ）",
+                    options: ["给智能音箱设置简单密码盘、", "定期提醒家长更换wi-Fi密码，防止他人蹭网后入侵家中的联网设备", "及时更新物联网设备的系统固件，修复已知安全漏洞", "为了节省手机流量，在公共wi-Fi环境下控制家中的智能门锁和智能摄像头"],
+                    correct: [1, 2],
+                    explanation: "设置简单密码和使用公共Wi-Fi控制家居设备都不安全"
+                }
+            ]
+        };
+
+        // 系统状态
+        let currentUser = null;
+        let currentExercise = null;
+        let userData = {};
+        let shuffledQuestions = [];
+        let userAnswers = {};
+        
+        // DOM元素
+        const disclaimerPage = document.getElementById('disclaimer-page');
+        const loginPage = document.getElementById('login-page');
+        const mainPage = document.getElementById('main-page');
+        const exerciseContent = document.getElementById('exercise-content');
+        const defaultContent = document.getElementById('default-content');
+        const noWrongQuestions = document.getElementById('no-wrong-questions');
+        const currentUserSpan = document.getElementById('current-user');
+        const questionNumbersDiv = document.getElementById('question-numbers');
+        const questionDisplayDiv = document.getElementById('question-display');
+        const exerciseTitle = document.getElementById('exercise-title');
+        const submitBtn = document.getElementById('submit-btn');
+        const goToExerciseBtn = document.getElementById('go-to-exercise');
+        
+        // 生成随机密码
+        function generateRandomPassword(length = 6) {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+            let password = '';
+            for (let i = 0; i < length; i++) {
+                password += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return password;
+        }
+        
+        // 生成学生账号和密码
+        function generateStudentAccounts() {
+            const accounts = {};
+            for (let i = 1; i <= 200; i++) {
+                const username = `student${i.toString().padStart(2, '0')}`;
+                const password = generateRandomPassword();
+                accounts[username] = {
+                    password: password,
+                    wrongQuestions: {}
+                };
+            }
+            return accounts;
+        }
+        
+        // 初始化账号数据
+        let studentAccounts = generateStudentAccounts();
+        
+        // 控制台显示账号密码
+        console.log("===== 学生账号密码列表 =====");
+        console.log("账号格式: student01 到 student200");
+        for (let i = 1; i <= 200; i++) {
+            const username = `student${i.toString().padStart(2, '0')}`;
+            console.log(`${username}: ${studentAccounts[username].password}`);
+        }
+        console.log("===========================");
+        
+        // 页面切换函数
+        function showDisclaimerPage() {
+            disclaimerPage.classList.remove('hidden');
+            loginPage.classList.add('hidden');
+            mainPage.classList.add('hidden');
+        }
+        
+        function showLoginPage() {
+            disclaimerPage.classList.add('hidden');
+            loginPage.classList.remove('hidden');
+            mainPage.classList.add('hidden');
+        }
+        
+        function showMainPage() {
+            disclaimerPage.classList.add('hidden');
+            loginPage.classList.add('hidden');
+            mainPage.classList.remove('hidden');
+        }
+        
+        // 打乱数组顺序
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+        
+        // 打乱题目和选项顺序
+        function prepareQuestions(exerciseId) {
+            // 获取原始题目
+            const originalQuestions = questionBanks[exerciseId];
+            if (!originalQuestions) return [];
+            
+            // 打乱题目顺序
+            const shuffled = shuffleArray(originalQuestions);
+            
+            // 对每个题目打乱选项顺序
+            return shuffled.map(question => {
+                // 获取选项
+                const options = [...question.options];
+                const correct = [...question.correct];
+                
+                // 创建索引映射
+                const indices = options.map((_, index) => index);
+                const shuffledIndices = shuffleArray(indices);
+                
+                // 重新排列选项和正确答案
+                const newOptions = shuffledIndices.map(i => options[i]);
+                const newCorrect = correct.map(c => shuffledIndices.indexOf(c));
+                
+                return {
+                    ...question,
+                    options: newOptions,
+                    correct: newCorrect.sort((a, b) => a - b)
+                };
+            });
+        }
+        
+        // 显示题目
+        function displayQuestions() {
+            // 清空之前的内容
+            questionNumbersDiv.innerHTML = '';
+            questionDisplayDiv.innerHTML = '';
+            
+            // 重置用户答案
+            userAnswers = {};
+            
+            // 生成题号
+            for (let i = 0; i < shuffledQuestions.length; i++) {
+                const qNum = document.createElement('div');
+                qNum.className = 'q-number';
+                qNum.textContent = i + 1;
+                qNum.dataset.index = i;
+                
+                qNum.addEventListener('click', () => {
+                    displayQuestion(i);
+                    highlightAnsweredQuestions();
+                });
+                
+                questionNumbersDiv.appendChild(qNum);
+            }
+            
+            // 显示第一题
+            if (shuffledQuestions.length > 0) {
+                displayQuestion(0);
+            }
+        }
+        
+        // 显示单个题目
+        function displayQuestion(index) {
+            const question = shuffledQuestions[index];
+            if (!question) return;
+            
+            questionDisplayDiv.innerHTML = '';
+            
+            // 创建题目容器
+            const questionItem = document.createElement('div');
+            questionItem.className = 'question-item';
+            
+            // 题目文本
+            const questionText = document.createElement('div');
+            questionText.className = 'question-text';
+            questionText.textContent = `第${index + 1}题: ${question.text}`;
+            questionItem.appendChild(questionText);
+            
+            // 选项
+            const optionsDiv = document.createElement('div');
+            optionsDiv.className = 'options';
+            
+            question.options.forEach((option, optionIndex) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                if (userAnswers[index] && userAnswers[index].includes(optionIndex)) {
+                    optionDiv.classList.add('selected');
+                }
+                
+                optionDiv.addEventListener('click', () => {
+                    toggleAnswer(index, optionIndex);
+                    optionDiv.classList.toggle('selected');
+                    highlightAnsweredQuestions();
+                });
+                
+                const optionText = document.createElement('div');
+                optionText.className = 'option-text';
+                optionText.textContent = option;
+                
+                optionDiv.appendChild(optionText);
+                optionsDiv.appendChild(optionDiv);
+            });
+            
+            questionItem.appendChild(optionsDiv);
+            questionDisplayDiv.appendChild(questionItem);
+        }
+        
+        // 切换答案选择
+        function toggleAnswer(questionIndex, optionIndex) {
+            if (!userAnswers[questionIndex]) {
+                userAnswers[questionIndex] = [];
+            }
+            
+            const answerIndex = userAnswers[questionIndex].indexOf(optionIndex);
+            if (answerIndex === -1) {
+                userAnswers[questionIndex].push(optionIndex);
+                userAnswers[questionIndex].sort((a, b) => a - b);
+            } else {
+                userAnswers[questionIndex].splice(answerIndex, 1);
+            }
+        }
+        
+        // 高亮已回答的题目
+        function highlightAnsweredQuestions() {
+            const qNumbers = document.querySelectorAll('.q-number');
+            qNumbers.forEach((qNum, index) => {
+                qNum.classList.remove('answered');
+                if (userAnswers[index] && userAnswers[index].length > 0) {
+                    qNum.classList.add('answered');
+                }
+            });
+        }
+        
+        // 检查是否所有题目都已作答
+        function allQuestionsAnswered() {
+            for (let i = 0; i < shuffledQuestions.length; i++) {
+                if (!userAnswers[i] || userAnswers[i].length === 0) {
+                    return false;
+                }
+            }
+            return true;
+        }
+        
+        // 评分
+        function gradeExercise() {
+            if (!allQuestionsAnswered()) {
+                alert('请完成所有题目后再评分！');
+                return;
+            }
+            
+            const results = [];
+            const wrongQuestionIds = [];
+            
+            // 检查每个题目的答案
+            shuffledQuestions.forEach((question, index) => {
+                const userAnswer = userAnswers[index] ? [...userAnswers[index]].sort((a, b) => a - b) : [];
+                const correctAnswer = question.correct;
+                
+                // 比较答案
+                const isCorrect = JSON.stringify(userAnswer) === JSON.stringify(correctAnswer);
+                results.push({ question, isCorrect, userAnswer, correctAnswer });
+                
+                // 记录错题
+                if (!isCorrect) {
+                    wrongQuestionIds.push(question.id);
+                }
+            });
+            
+            // 显示结果
+            displayResults(results);
+            
+            // 保存错题
+            if (currentExercise !== 'wrong' && wrongQuestionIds.length > 0) {
+                saveWrongQuestions(wrongQuestionIds);
+            }
+        }
+        
+        // 显示评分结果
+        function displayResults(results) {
+            questionDisplayDiv.innerHTML = '';
+            
+            // 统计正确率
+            const correctCount = results.filter(r => r.isCorrect).length;
+            const totalCount = results.length;
+            
+            // 显示统计信息
+            const statsDiv = document.createElement('div');
+            statsDiv.className = 'message success';
+            statsDiv.innerHTML = `<h3>评分结果</h3>
+                                 <p>您答对了 ${correctCount} 题，共 ${totalCount} 题</p>
+                                 <p>正确率: ${Math.round(correctCount / totalCount * 100)}%</p>`;
+            questionDisplayDiv.appendChild(statsDiv);
+            
+            // 显示正确答案
+            const answersDiv = document.createElement('div');
+            answersDiv.className = 'correct-answers';
+            
+            const answersTitle = document.createElement('h4');
+            answersTitle.textContent = '正确答案';
+            answersDiv.appendChild(answersTitle);
+            
+            const answersList = document.createElement('ul');
+            answersList.className = 'answer-list';
+            
+            results.forEach((result, index) => {
+                const answerItem = document.createElement('li');
+                answerItem.className = 'answer-item';
+                
+                // 获取原始正确答案文本
+                const correctOptions = result.correctAnswer.map(i => result.question.options[i]);
+                
+                answerItem.innerHTML = `<strong>第${index + 1}题:</strong> ${correctOptions.join('、')}`;
+                answersList.appendChild(answerItem);
+            });
+            
+            answersDiv.appendChild(answersList);
+            questionDisplayDiv.appendChild(answersDiv);
+            
+            // 更新题号颜色
+            const qNumbers = document.querySelectorAll('.q-number');
+            results.forEach((result, index) => {
+                if (result.isCorrect) {
+                    qNumbers[index].classList.add('correct');
+                    qNumbers[index].classList.remove('incorrect');
+                } else {
+                    qNumbers[index].classList.add('incorrect');
+                    qNumbers[index].classList.remove('correct');
+                }
+            });
+            
+            // 添加返回按钮
+            const backBtn = document.createElement('button');
+            backBtn.className = 'btn';
+            backBtn.textContent = '返回题目列表';
+            backBtn.style.marginTop = '20px';
+            backBtn.addEventListener('click', () => {
+                displayQuestions();
+            });
+            
+            questionDisplayDiv.appendChild(backBtn);
+        }
+        
+        // 保存错题
+        function saveWrongQuestions(wrongQuestionIds) {
+            if (!currentUser || !studentAccounts[currentUser]) return;
+            
+            if (!studentAccounts[currentUser].wrongQuestions[currentExercise]) {
+                studentAccounts[currentUser].wrongQuestions[currentExercise] = [];
+            }
+            
+            // 添加错题，避免重复
+            wrongQuestionIds.forEach(id => {
+                if (!studentAccounts[currentUser].wrongQuestions[currentExercise].includes(id)) {
+                    studentAccounts[currentUser].wrongQuestions[currentExercise].push(id);
+                }
+            });
+        }
+        
+        // 加载错题
+        function loadWrongQuestions() {
+            if (!currentUser || !studentAccounts[currentUser]) {
+                return [];
+            }
+            
+            const wrongQuestions = [];
+            const userWrongQuestions = studentAccounts[currentUser].wrongQuestions;
+            
+            // 从所有练习中收集错题
+            Object.keys(userWrongQuestions).forEach(exerciseId => {
+                const wrongIds = userWrongQuestions[exerciseId];
+                const originalQuestions = questionBanks[exerciseId];
+                
+                if (originalQuestions) {
+                    wrongIds.forEach(id => {
+                        const question = originalQuestions.find(q => q.id === id);
+                        if (question) {
+                            wrongQuestions.push({
+                                ...question,
+                                sourceExercise: exerciseId
+                            });
+                        }
+                    });
+                }
+            });
+            
+            return wrongQuestions;
+        }
+        
+        // 显示错题练习
+        function displayWrongQuestions() {
+            const wrongQuestions = loadWrongQuestions();
+            
+            if (wrongQuestions.length === 0) {
+                exerciseContent.classList.add('hidden');
+                noWrongQuestions.classList.remove('hidden');
+                defaultContent.classList.add('hidden');
+                exerciseTitle.textContent = '错题练习';
+                return;
+            }
+            
+            noWrongQuestions.classList.add('hidden');
+            defaultContent.classList.add('hidden');
+            exerciseContent.classList.remove('hidden');
+            exerciseTitle.textContent = '错题练习';
+            
+            // 打乱错题和选项
+            shuffledQuestions = wrongQuestions.map(question => {
+                const options = [...question.options];
+                const correct = [...question.correct];
+                
+                // 创建索引映射
+                const indices = options.map((_, index) => index);
+                const shuffledIndices = shuffleArray(indices);
+                
+                // 重新排列选项和正确答案
+                const newOptions = shuffledIndices.map(i => options[i]);
+                const newCorrect = correct.map(c => shuffledIndices.indexOf(c));
+                
+                return {
+                    ...question,
+                    options: newOptions,
+                    correct: newCorrect.sort((a, b) => a - b)
+                };
+            });
+            
+            displayQuestions();
+        }
+        
+        // 事件监听器
+        document.getElementById('agree-btn').addEventListener('click', () => {
+            showLoginPage();
+        });
+        
+        document.getElementById('back-btn').addEventListener('click', () => {
+            showDisclaimerPage();
+        });
+        
+        document.getElementById('login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value.trim();
+            
+            if (!studentAccounts[username]) {
+                alert('账号不存在！');
+                return;
+            }
+            
+            if (studentAccounts[username].password !== password) {
+                alert('密码错误！');
+                return;
+            }
+            
+            currentUser = username;
+            currentUserSpan.textContent = `当前用户: ${username}`;
+            showMainPage();
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+        });
+        
+        document.getElementById('logout-btn').addEventListener('click', () => {
+            currentUser = null;
+            currentExercise = null;
+            userAnswers = {};
+            shuffledQuestions = [];
+            showDisclaimerPage();
+        });
+        
+        // 菜单按钮点击事件
+        document.querySelectorAll('.menu-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                // 移除所有按钮的active类
+                document.querySelectorAll('.menu-btn').forEach(b => {
+                    b.classList.remove('active');
+                });
+                
+                // 为当前按钮添加active类
+                btn.classList.add('active');
+                
+                const exerciseId = btn.dataset.exercise;
+                currentExercise = exerciseId;
+                
+                if (exerciseId === 'wrong') {
+                    displayWrongQuestions();
+                } else {
+                    // 显示练习题
+                    defaultContent.classList.add('hidden');
+                    noWrongQuestions.classList.add('hidden');
+                    exerciseContent.classList.remove('hidden');
+                    exerciseTitle.textContent = `多项选择题 ${exerciseId}`;
+                    
+                    // 准备并显示题目
+                    shuffledQuestions = prepareQuestions(exerciseId);
+                    displayQuestions();
+                }
+            });
+        });
+        
+        document.getElementById('submit-btn').addEventListener('click', gradeExercise);
+        
+        document.getElementById('go-to-exercise').addEventListener('click', () => {
+            // 激活第一个练习按钮
+            document.querySelector('.menu-btn[data-exercise="1"]').click();
+        });
+        
+        // 页面加载时显示免责声明
+        showDisclaimerPage();
+    </script>
+</body>
+</html>
